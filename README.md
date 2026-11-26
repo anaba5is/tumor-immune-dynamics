@@ -2,7 +2,7 @@
 
 How does the starting tumor burden change the contribution of CD8+ killing in a three-state tumor–immune model? This Wolfram Language study compares the full model of de Pillis, Radunskaya, and Wiseman with the same model after disabling CD8-mediated tumor loss. [Original article](https://doi.org/10.1158/0008-5472.CAN-05-0564)
 
-*Spring 2026 coursework. The original notebook was last saved May 11, 2026. Public portfolio revision, November 2026.*
+*Spring 2026 coursework, April 25 to May 11, 2026.*
 
 ![Two simulation plots show an initial burden of 0.08 declining with CD8 loss enabled and a sharp change in the full-model endpoint between initial burdens of 0.08 and 0.10.](results/tumor-burden-sweep.png)
 
@@ -28,3 +28,12 @@ WolframKernel -script simulate.wls
 ```
 
 With `wolframscript`, use `wolframscript -file test-model.wls` and `wolframscript -file simulate.wls`. To render the README figure from the CSVs, run `Rscript --vanilla plot-figure.R` with a Cairo-enabled base R installation.
+
+## Project timeline
+
+| Date | Milestone |
+| --- | --- |
+| April 25, 2026 | Dated edit in the original Mathematica notebook |
+| May 2, 2026 | Saved notebook draft |
+| May 11, 2026 | Last save of the original course notebook |
+| November 26, 2026 | Published the revised notebook, verification checks, and sensitivity sweep |
