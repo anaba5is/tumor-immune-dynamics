@@ -1,0 +1,64 @@
+Notebook[{Cell["Cell-mediated Immune Response to Tumor Growth", "Title"],
+  Cell["Sensitivity to the starting tumor burden", "Subtitle"],
+  Cell["Spring 2026 coursework. Original notebook last saved May 11, 2026. \
+Public portfolio revision, November 2026.",
+   "Text"], Cell["This study follows the three-state model of de Pillis, \
+Radunskaya, and Wiseman (2005). It compares the full model with d = 0, which \
+disables CD8-mediated tumor loss and its recruitment feedback. The examples \
+use illustrative parameters and model units.", "Text"],
+  Cell["Run the study", "Section"], Cell["Keep this notebook beside the two \
+Wolfram Language source files. Evaluate the input cells in order.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[",
+        RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",",
+            "\"TumorImmuneStudy.wl\""}], "}"}], "]"}], "]"}]], "Input"],
+  Cell[BoxData[RowBox[{RowBox[{"study", "=", RowBox[{"RunTumorImmuneStudy",
+          "[", "]"}]}], ";"}]], "Input"],
+  Cell["Trajectory at an initial tumor burden of 0.08", "Section"],
+  Cell[BoxData[RowBox[{RowBox[{"trajectoryByCondition", "=",
+        RowBox[{"GroupBy", "[", RowBox[{RowBox[{"Rest", "[", RowBox[{"study",
+                "[", "\"Trajectory\"", "]"}], "]"}], ",",
+            RowBox[{"First", "\[Rule]", RowBox[{"(", RowBox[
+                 {RowBox[{"#1", "\[LeftDoubleBracket]", RowBox[{"{",
+                      RowBox[{"3", ",", "4"}], "}"}],
+                    "\[RightDoubleBracket]"}], "&"}], ")"}]}]}], "]"}]}],
+      ";"}]], "Input"],
+  Cell[BoxData[RowBox[{"ListLinePlot", "[",
+      RowBox[{RowBox[{"Values", "[", "trajectoryByCondition", "]"}], ",",
+        RowBox[{"Frame", "\[Rule]", "True"}], ",",
+        RowBox[{"FrameLabel", "\[Rule]", RowBox[
+           {"{", RowBox[{"\"Time (model units)\"", ",", "\"Tumor burden\""}],
+            "}"}]}], ",", RowBox[{"PlotLegends", "\[Rule]",
+          RowBox[{"{", RowBox[{"\"Full model\"", ",",
+              "\"CD8 loss disabled\""}], "}"}]}], ",",
+        RowBox[{"PlotRange", "\[Rule]", "All"}], ",",
+        RowBox[{"ImageSize", "\[Rule]", "Large"}]}], "]"}]], "Input"],
+  Cell["Endpoint sweep at time 30", "Section"],
+  Cell["The study varies starting tumor burden and holds the initial NK and \
+CD8 activity fixed. The endpoint is the final burden divided by its initial value."\
+, "Text"], Cell[BoxData[RowBox[{RowBox[{"endpointByCondition", "=",
+        RowBox[{"GroupBy", "[", RowBox[{RowBox[{"Rest", "[", RowBox[{"study",
+                "[", "\"Endpoint\"", "]"}], "]"}], ",",
+            RowBox[{"First", "\[Rule]", RowBox[{"(", RowBox[
+                 {RowBox[{"#1", "\[LeftDoubleBracket]", RowBox[{"{",
+                      RowBox[{"2", ",", "4"}], "}"}],
+                    "\[RightDoubleBracket]"}], "&"}], ")"}]}]}], "]"}]}],
+      ";"}]], "Input"],
+  Cell[BoxData[RowBox[{"ListLogPlot", "[",
+      RowBox[{RowBox[{"Values", "[", "endpointByCondition", "]"}], ",",
+        RowBox[{"Joined", "\[Rule]", "True"}], ",",
+        RowBox[{"Frame", "\[Rule]", "True"}], ",",
+        RowBox[{"FrameLabel", "\[Rule]", RowBox[
+           {"{", RowBox[{"\"Initial tumor burden\"", ",",
+              "\"Final / initial burden\""}], "}"}]}], ",",
+        RowBox[{"PlotLegends", "\[Rule]", RowBox[
+           {"{", RowBox[{"\"Full model\"", ",", "\"CD8 loss disabled\""}],
+            "}"}]}], ",", RowBox[{"PlotRange", "\[Rule]", "All"}], ",",
+        RowBox[{"ImageSize", "\[Rule]", "Large"}]}], "]"}]], "Input"],
+  Cell["Source", "Section"],
+  Cell[TextData[{"de Pillis LG, Radunskaya AE, Wiseman CL. Cancer Research \
+65(17), 7950\[Dash]7958 (2005). ", ButtonBox[
+      "doi:10.1158/0008-5472.CAN-05-0564", BaseStyle -> "Hyperlink",
+      ButtonData -> {URL["https://doi.org/10.1158/0008-5472.CAN-05-0564"],
+        None}]}], "Text"]}, WindowTitle ->
+  "Cell-mediated Immune Response to Tumor Growth",
+ StyleDefinitions -> "Default.nb"]
