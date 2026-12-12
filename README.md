@@ -16,6 +16,16 @@ The model tracks tumor burden, natural killer (NK) activity, and tumor-specific 
 
 The inputs are illustrative parameters and starting states defined in the source, expressed in model units. The experiment characterizes the mathematical model under these settings.
 
+## Check the results with base R
+
+Run an independent calculation against the published CSV files with no extra packages.
+
+```sh
+Rscript --vanilla verify-results.R
+```
+
+The [verification script](verify-results.R) solves the equations with a fixed-step Runge–Kutta method at two step sizes. It checks all 80 endpoints, the endpoint ratios and all three state variables at 242 sampled times across the two conditions. The largest relative difference from the exported endpoints was about 1.1 × 10⁻¹⁰. This checks numerical agreement for the stated parameters. It does not establish that the model represents an individual’s outcome.
+
 ## Reproduce
 
 Open [ExploreTumorImmune.nb](ExploreTumorImmune.nb) in Mathematica and evaluate the input cells in order. The notebook runs the same sweep as the command-line script.

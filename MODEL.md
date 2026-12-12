@@ -41,3 +41,11 @@ On the three nonnegative coordinate boundaries, the corresponding derivatives ar
 Run the checks with `wolframscript -file test-model.wls` or `WolframKernel -script test-model.wls`. They verify the two numerical branches against the published ratio form, the bounded loss and tumor-free equilibrium, the CD8+ recruitment term, the logistic solution when both tumor loss terms are disabled, and agreement between two solver precision settings. Solver inputs require nonnegative states and parameters, with $h$, $k$, $s$, and $\ell$ strictly positive.
 
 The implementation uses the Wolfram Language's adaptive differential equation solver. [Wolfram `NDSolveValue` documentation](https://reference.wolfram.com/language/ref/NDSolveValue.html)
+
+### Independent check of the exported tables
+
+[verify-results.R](verify-results.R) implements the equations separately in base R. It uses the direct ratio formula on the positive states of this sweep. Each column of the state matrix represents one of the 80 combinations of starting burden and condition. The solver uses classical fourth-order Runge–Kutta steps of 1/64 and 1/128 time units, landing exactly on the quarter-unit sampling grid.
+
+The script requires the complete ordered grid and finite numeric columns. It checks that ratios match their endpoints and that the two time-30 samples match the corresponding sweep rows within a relative tolerance of 10⁻¹². The step-halving check uses 10⁻⁷ and the comparison of the finer solution to the Wolfram exports uses 10⁻⁸. Relative differences keep the check sensitive to the smallest positive endpoints. The test is specific to this positive-state sweep.
+
+To verify a separate export, run `Rscript --vanilla verify-results.R path/to/results`. The checker only reads the two CSV files.
